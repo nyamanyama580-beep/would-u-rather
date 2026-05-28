@@ -1,0 +1,895 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title>WYR.VIBE</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      body {
+        font-family: "Inter", sans-serif;
+
+        background: radial-gradient(
+            circle at top left,
+            rgba(0, 183, 255, 0.25),
+            transparent 20%
+          ),
+          radial-gradient(
+            circle at top right,
+            rgba(255, 0, 153, 0.18),
+            transparent 25%
+          ),
+          radial-gradient(
+            circle at bottom left,
+            rgba(0, 255, 200, 0.12),
+            transparent 20%
+          ),
+          linear-gradient(135deg, #040814, #071426, #091a38);
+
+        min-height: 100vh;
+
+        padding: 30px 0;
+
+        overflow-x: hidden;
+
+        color: white;
+      }
+
+      /* SCROLLBAR */
+
+      ::-webkit-scrollbar {
+        width: 8px;
+      }
+
+      ::-webkit-scrollbar-thumb {
+        background: linear-gradient(#2f6bff, #ff3ea8);
+        border-radius: 20px;
+      }
+
+      /* APP */
+
+      .app {
+        width: 390px;
+
+        margin: auto;
+
+        background: rgba(10, 16, 30, 0.72);
+
+        backdrop-filter: blur(25px);
+
+        border-radius: 34px;
+
+        padding: 22px;
+
+        border: 1px solid rgba(255, 255, 255, 0.07);
+
+        box-shadow: 0 0 60px rgba(0, 0, 0, 0.6),
+          0 0 50px rgba(47, 107, 255, 0.12), 0 0 70px rgba(255, 62, 168, 0.08);
+      }
+
+      /* TOP */
+
+      .top {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 20px;
+      }
+
+      .logo {
+        font-size: 1.15rem;
+
+        font-weight: 800;
+
+        letter-spacing: 2px;
+
+        background: linear-gradient(90deg, #27d7ff, #4a7dff, #ff4da6);
+
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+      }
+
+      .profile-mini {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+
+        background: rgba(255, 255, 255, 0.05);
+
+        padding: 8px 14px;
+
+        border-radius: 999px;
+      }
+
+      .avatar {
+        width: 42px;
+        height: 42px;
+
+        border-radius: 50%;
+
+        background: linear-gradient(135deg, #2f6bff, #ff3ea8);
+
+        display: flex;
+        justify-content: center;
+        align-items: center;
+
+        font-weight: 800;
+      }
+
+      .streak {
+        color: #ffb347;
+        font-weight: 700;
+      }
+
+      /* HERO */
+
+      .hero {
+        background: linear-gradient(135deg, #111d36, #10192d);
+
+        padding: 24px;
+
+        border-radius: 24px;
+
+        position: relative;
+
+        overflow: hidden;
+
+        margin-bottom: 20px;
+
+        border: 1px solid rgba(255, 255, 255, 0.05);
+      }
+
+      .hero::before {
+        content: "";
+
+        position: absolute;
+
+        width: 220px;
+        height: 220px;
+
+        background: rgba(39, 215, 255, 0.12);
+
+        border-radius: 50%;
+
+        filter: blur(70px);
+
+        top: -100px;
+        right: -100px;
+      }
+
+      .live {
+        display: inline-block;
+
+        padding: 8px 15px;
+
+        border-radius: 999px;
+
+        background: rgba(39, 215, 255, 0.12);
+
+        color: #27d7ff;
+
+        font-size: 0.75rem;
+
+        font-weight: 700;
+
+        margin-bottom: 16px;
+      }
+
+      .hero h1 {
+        font-size: 2.4rem;
+
+        line-height: 1.05;
+
+        margin-bottom: 14px;
+      }
+
+      .hero span {
+        background: linear-gradient(90deg, #27d7ff, #4a7dff, #ff4da6);
+
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+      }
+
+      .hero p {
+        color: #93a7ca;
+        line-height: 1.6;
+      }
+
+      /* PROFILE */
+
+      .profile-card {
+        margin-bottom: 22px;
+
+        padding: 20px;
+
+        border-radius: 24px;
+
+        background: linear-gradient(
+          135deg,
+          rgba(47, 107, 255, 0.18),
+          rgba(255, 62, 168, 0.12)
+        );
+
+        border: 1px solid rgba(255, 255, 255, 0.06);
+      }
+
+      .profile-top {
+        display: flex;
+        align-items: center;
+        gap: 16px;
+
+        margin-bottom: 18px;
+      }
+
+      .big-avatar {
+        width: 70px;
+        height: 70px;
+
+        border-radius: 50%;
+
+        background: linear-gradient(135deg, #2f6bff, #ff3ea8);
+
+        display: flex;
+        justify-content: center;
+        align-items: center;
+
+        font-size: 1.5rem;
+        font-weight: 800;
+      }
+
+      .profile-top p {
+        color: #95a8cb;
+        margin-top: 4px;
+      }
+
+      .profile-stats {
+        display: grid;
+        grid-template-columns: 1fr 1fr 1fr;
+
+        gap: 10px;
+      }
+
+      .pstat {
+        padding: 14px;
+
+        border-radius: 18px;
+
+        background: rgba(255, 255, 255, 0.05);
+
+        text-align: center;
+      }
+
+      .pstat h3 {
+        margin-bottom: 4px;
+      }
+
+      .pstat p {
+        font-size: 0.8rem;
+        color: #8da2c7;
+      }
+
+      /* CATEGORIES */
+
+      .categories {
+        display: flex;
+
+        gap: 10px;
+
+        overflow-x: auto;
+
+        padding-bottom: 10px;
+
+        margin-bottom: 20px;
+      }
+
+      .categories::-webkit-scrollbar {
+        display: none;
+      }
+
+      .tag {
+        padding: 11px 18px;
+
+        border-radius: 999px;
+
+        background: rgba(255, 255, 255, 0.06);
+
+        border: 1px solid rgba(255, 255, 255, 0.05);
+
+        white-space: nowrap;
+
+        cursor: pointer;
+
+        transition: 0.25s;
+      }
+
+      .tag:hover {
+        background: linear-gradient(90deg, #2f6bff, #ff3ea8);
+
+        transform: translateY(-2px);
+      }
+
+      .active-tag {
+        background: linear-gradient(90deg, #2f6bff, #ff3ea8);
+      }
+
+      /* QUESTIONS */
+
+      .option {
+        padding: 32px 22px;
+
+        border-radius: 28px;
+
+        cursor: pointer;
+
+        transition: 0.25s;
+
+        margin-bottom: 16px;
+
+        position: relative;
+
+        overflow: hidden;
+
+        border: 1px solid rgba(255, 255, 255, 0.06);
+      }
+
+      .option:hover {
+        transform: translateY(-5px) scale(1.01);
+
+        box-shadow: 0 0 35px rgba(47, 107, 255, 0.22),
+          0 0 45px rgba(255, 62, 168, 0.14);
+      }
+
+      .option h2 {
+        font-size: 1.7rem;
+
+        line-height: 1.1;
+
+        text-transform: uppercase;
+
+        position: relative;
+
+        z-index: 2;
+      }
+
+      .option p {
+        margin-top: 10px;
+
+        color: rgba(255, 255, 255, 0.85);
+
+        position: relative;
+
+        z-index: 2;
+      }
+
+      .blue {
+        background: linear-gradient(135deg, #2f6bff, #27d7ff);
+      }
+
+      .pink {
+        background: linear-gradient(135deg, #ff3ea8, #ff6d7a);
+      }
+
+      .vs {
+        width: 68px;
+        height: 68px;
+
+        border-radius: 50%;
+
+        margin: auto;
+
+        margin-top: -6px;
+        margin-bottom: 10px;
+
+        display: flex;
+        justify-content: center;
+        align-items: center;
+
+        font-weight: 800;
+
+        background: #0d1629;
+
+        border: 2px solid rgba(255, 255, 255, 0.06);
+
+        box-shadow: 0 0 20px rgba(39, 215, 255, 0.2);
+      }
+
+      /* RESULTS */
+
+      .results {
+        display: none;
+
+        margin-top: 22px;
+
+        animation: fade 0.4s ease;
+      }
+
+      @keyframes fade {
+        from {
+          opacity: 0;
+          transform: translateY(10px);
+        }
+
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      .result-title {
+        margin-bottom: 14px;
+
+        font-weight: 700;
+
+        color: #dfe9ff;
+      }
+
+      .result-box {
+        margin-bottom: 14px;
+      }
+
+      .result-label {
+        display: flex;
+
+        justify-content: space-between;
+
+        margin-bottom: 7px;
+
+        font-size: 0.9rem;
+      }
+
+      .bar-bg {
+        width: 100%;
+
+        height: 18px;
+
+        background: rgba(255, 255, 255, 0.07);
+
+        border-radius: 999px;
+
+        overflow: hidden;
+      }
+
+      .bar {
+        height: 100%;
+
+        border-radius: 999px;
+
+        transition: 1s ease;
+      }
+
+      .bar1 {
+        background: linear-gradient(90deg, #2f6bff, #27d7ff);
+      }
+
+      .bar2 {
+        background: linear-gradient(90deg, #ff3ea8, #ff6d7a);
+      }
+
+      /* BUTTON */
+
+      .next-btn {
+        width: 100%;
+
+        padding: 18px;
+
+        border: none;
+
+        border-radius: 18px;
+
+        margin-top: 22px;
+
+        cursor: pointer;
+
+        font-size: 1rem;
+
+        font-weight: 700;
+
+        color: white;
+
+        background: linear-gradient(90deg, #2f6bff, #ff3ea8);
+
+        transition: 0.25s;
+      }
+
+      .next-btn:hover {
+        transform: translateY(-2px);
+      }
+
+      .footer {
+        margin-top: 20px;
+
+        text-align: center;
+
+        font-size: 0.82rem;
+
+        color: #7f92b6;
+      }
+    </style>
+  </head>
+
+  <body>
+    <div class="app">
+      <div class="top">
+        <div class="logo">WYR.VIBE</div>
+
+        <div class="profile-mini">
+          <div class="avatar">N</div>
+
+          <div class="streak" id="miniStreak">🔥 1</div>
+        </div>
+      </div>
+
+      <div class="hero">
+        <div class="live">LIVE CHAOS ACTIVE</div>
+
+        <h1>CHOOSE <span>FAST.</span></h1>
+
+        <p>
+          Vote on impossible questions and discover what the internet truly
+          thinks.
+        </p>
+      </div>
+
+      <div class="profile-card">
+        <div class="profile-top">
+          <div class="big-avatar">N</div>
+
+          <div>
+            <h2>Nyamgerel</h2>
+
+            <p>Level 12 Chaos Voter</p>
+          </div>
+        </div>
+
+        <div class="profile-stats">
+          <div class="pstat">
+            <h3 id="streakCount">1🔥</h3>
+            <p>Day Streak</p>
+          </div>
+
+          <div class="pstat">
+            <h3 id="voteCount">0</h3>
+            <p>Total Votes</p>
+          </div>
+
+          <div class="pstat">
+            <h3>300+</h3>
+            <p>Questions</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="categories">
+        <div class="tag active-tag" onclick="changeCategory('celeb', this)">
+          🌟 celebrity
+        </div>
+
+        <div class="tag" onclick="changeCategory('relationship', this)">
+          💕 relationship
+        </div>
+
+        <div class="tag" onclick="changeCategory('cursed', this)">
+          💀 cursed
+        </div>
+
+        <div class="tag" onclick="changeCategory('gamenight', this)">
+          🎮 game night
+        </div>
+
+        <div class="tag" onclick="changeCategory('chaos', this)">🌀 chaos</div>
+
+        <div class="tag" onclick="changeCategory('internet', this)">
+          📱 internet
+        </div>
+
+        <div class="tag" onclick="changeCategory('richlife', this)">
+          💸 rich life
+        </div>
+
+        <div class="tag" onclick="changeCategory('travel', this)">
+          ✈️ travel
+        </div>
+      </div>
+
+      <div class="option blue" onclick="vote()">
+        <h2 id="optionA">Go on a date with Zendaya</h2>
+
+        <p id="descA">Hollywood romance energy.</p>
+      </div>
+
+      <div class="vs">VS</div>
+
+      <div class="option pink" onclick="vote()">
+        <h2 id="optionB">Have dinner with Kylie Jenner</h2>
+
+        <p id="descB">Luxury billionaire vibes.</p>
+      </div>
+
+      <div class="results" id="results">
+        <div class="result-title">🌍 The world has spoken...</div>
+
+        <div class="result-box">
+          <div class="result-label">
+            <span> Option A </span>
+
+            <span id="percentA"> 50% </span>
+          </div>
+
+          <div class="bar-bg">
+            <div class="bar bar1" id="bar1"></div>
+          </div>
+        </div>
+
+        <div class="result-box">
+          <div class="result-label">
+            <span> Option B </span>
+
+            <span id="percentB"> 50% </span>
+          </div>
+
+          <div class="bar-bg">
+            <div class="bar bar2" id="bar2"></div>
+          </div>
+        </div>
+      </div>
+
+      <button class="next-btn" onclick="nextQuestion()">NEXT VIBE →</button>
+
+      <div class="footer">aesthetic chaos guaranteed</div>
+    </div>
+
+    <script>
+      let voteCounter = localStorage.getItem("votes") || 0;
+
+      document.getElementById("voteCount").innerHTML = voteCounter;
+
+      /* STREAK SYSTEM */
+
+      let streak = localStorage.getItem("wyrStreak") || 0;
+
+      let lastVisit = localStorage.getItem("wyrLastVisit");
+
+      const today = new Date().toDateString();
+
+      if (lastVisit !== today) {
+        streak++;
+
+        localStorage.setItem("wyrStreak", streak);
+
+        localStorage.setItem("wyrLastVisit", today);
+      }
+
+      document.getElementById("streakCount").innerHTML = streak + "🔥";
+
+      document.getElementById("miniStreak").innerHTML = "🔥 " + streak;
+
+      /* QUESTIONS */
+
+      const database = {
+        celeb: [
+          {
+            a: "Go on a date with Zendaya",
+            b: "Have dinner with Kylie Jenner",
+            da: "Hollywood romance energy.",
+            db: "Luxury billionaire vibes.",
+          },
+
+          {
+            a: "Travel with BTS",
+            b: "Party with Drake",
+            da: "Global superstar tour.",
+            db: "VIP nightlife energy.",
+          },
+
+          {
+            a: "Go shopping with Rihanna",
+            b: "Go to Coachella with Sabrina Carpenter",
+            da: "Fashion icon chaos.",
+            db: "Festival main character.",
+          },
+
+          {
+            a: "Spend a week with Tom Holland",
+            b: "Spend a week with Jacob Elordi",
+            da: "Marvel energy.",
+            db: "Euphoria vibes.",
+          },
+
+          {
+            a: "Be best friends with Taylor Swift",
+            b: "Have Ariana Grande sing for you",
+            da: "Friendship bracelet era.",
+            db: "Private concert forever.",
+          },
+
+          {
+            a: "Play games with Kai Cenat",
+            b: "Make TikToks with Charli D’Amelio",
+            da: "Streamer chaos.",
+            db: "Dance challenge domination.",
+          },
+          {
+            a: "Go to Diddy party",
+            b: "Go to the Epstein island",
+            da: "Party King of the Hollywood",
+            db: "Party Kinf of the Billionaires",
+          },
+        ],
+
+        relationship: [
+          {
+            a: "Your crush reads your thoughts",
+            b: "Your ex controls your playlist",
+            da: "No secrets anymore.",
+            db: "Every song hurts.",
+          },
+
+          {
+            a: "Date your perfect person for 1 year",
+            b: "Stay single forever but rich",
+            da: "Love then heartbreak.",
+            db: "Money but loneliness.",
+          },
+        ],
+
+        cursed: [
+          {
+            a: "Sweat mayonnaise",
+            b: "Cry ketchup",
+            da: "Summer becomes dangerous.",
+            db: "Movies become awkward.",
+          },
+
+          {
+            a: "Have fingers as long as rulers",
+            b: "Have toes as long as bananas",
+            da: "Typing becomes horrifying.",
+            db: "Shoes no longer fit.",
+          },
+        ],
+
+        gamenight: [
+          {
+            a: "Win every Roblox game forever",
+            b: "Win every Minecraft battle forever",
+            da: "Roblox domination.",
+            db: "Block survival mastery.",
+          },
+
+          {
+            a: "Be trapped in GTA for a week",
+            b: "Be trapped in Fortnite for a week",
+            da: "Absolute chaos.",
+            db: "Battle royale survival.",
+          },
+        ],
+
+        chaos: [
+          {
+            a: "Leak your search history",
+            b: "Leak your camera roll",
+            da: "Internet sees everything.",
+            db: "Every photo exposed.",
+          },
+
+          {
+            a: "Text your crush 'I love you'",
+            b: "Text your teacher 'I miss you'",
+            da: "Risky romance.",
+            db: "Instant embarrassment.",
+          },
+        ],
+
+        internet: [
+          {
+            a: "Never use TikTok again",
+            b: "Never listen to music again",
+            da: "No scrolling forever.",
+            db: "Silence forever.",
+          },
+        ],
+
+        richlife: [
+          {
+            a: "Own a private island",
+            b: "Own a mega mansion",
+            da: "Ocean luxury.",
+            db: "Celebrity lifestyle.",
+          },
+        ],
+
+        travel: [
+          {
+            a: "Live forever in Tokyo",
+            b: "Live forever in Paris",
+            da: "Anime main character life.",
+            db: "Luxury romance energy.",
+          },
+        ],
+      };
+
+      let currentCategory = "celeb";
+
+      let currentQuestion = null;
+
+      let alreadyVoted = false;
+
+      loadQuestion();
+
+      function loadQuestion() {
+        const list = database[currentCategory];
+
+        currentQuestion = list[Math.floor(Math.random() * list.length)];
+
+        document.getElementById("optionA").innerHTML = currentQuestion.a;
+
+        document.getElementById("optionB").innerHTML = currentQuestion.b;
+
+        document.getElementById("descA").innerHTML = currentQuestion.da;
+
+        document.getElementById("descB").innerHTML = currentQuestion.db;
+
+        document.getElementById("results").style.display = "none";
+
+        alreadyVoted = false;
+      }
+
+      function vote() {
+        if (alreadyVoted) return;
+
+        alreadyVoted = true;
+
+        voteCounter++;
+
+        localStorage.setItem("votes", voteCounter);
+
+        document.getElementById("voteCount").innerHTML = voteCounter;
+
+        document.getElementById("results").style.display = "block";
+
+        const percent1 = Math.floor(Math.random() * 41) + 30;
+
+        const percent2 = 100 - percent1;
+
+        document.getElementById("percentA").innerHTML = percent1 + "%";
+
+        document.getElementById("percentB").innerHTML = percent2 + "%";
+
+        document.getElementById("bar1").style.width = percent1 + "%";
+
+        document.getElementById("bar2").style.width = percent2 + "%";
+      }
+
+      function nextQuestion() {
+        loadQuestion();
+      }
+
+      function changeCategory(category, element) {
+        currentCategory = category;
+
+        document.querySelectorAll(".tag").forEach((tag) => {
+          tag.classList.remove("active-tag");
+        });
+
+        element.classList.add("active-tag");
+
+        loadQuestion();
+      }
+    </script>
+  </body>
+</html>
